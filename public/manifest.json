@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Custom Error Event Injector",
+  "version": "1.0.0",
+  "description": "Inject custom error events.",
+  "permissions": ["scripting", "activeTab"],
+  "action": {
+    "default_popup": "index.html"
+  },
+  "host_permissions": ["<all_urls>"]
+}
