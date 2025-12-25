@@ -1,4 +1,4 @@
-import { Card, VStack } from "@chakra-ui/react";
+import { Card, HStack, VStack } from "@chakra-ui/react";
 import { Formik, Form } from "formik";
 
 import FieldInput from "../primitives/FieldInput";
@@ -9,6 +9,8 @@ import type { formData } from "./@types";
 import { DispatchRemoveErrorEvent } from "../../../utils/contentScripts";
 import ClearFormButton from "../primitives/buttons/ClearFormButton";
 import DispatchRemoveErrorButton from "../primitives/buttons/DispatchRemoveErrorButton";
+import EventDisplay from "../EventDisplay/EventDisplay";
+import { SanitizeObject } from "../../../utils/sanitizeObject";
 
 const RemoveErrorCustomEventDataForm = ({ onClose }: { onClose: () => void }) => {
   return (
@@ -24,12 +26,14 @@ const RemoveErrorCustomEventDataForm = ({ onClose }: { onClose: () => void }) =>
         await DispatchRemoveErrorEvent(values);
       }}
     >
-      {({ handleSubmit, resetForm }) => {
+      {({ handleSubmit, resetForm, values }) => {
 
         return (
         
         <Form>
-          <Card.Root w="400px" maxW="600px" justifyContent={"center"}>
+          <HStack>
+            <EventDisplay EventDetails={SanitizeObject(values)} eventName="remove-error"/>
+          <Card.Root w="350px" maxW="600px" justifyContent={"center"}>
             <Card.Header>
               <FormHeader onClose={onClose} />
             </Card.Header>
@@ -52,6 +56,7 @@ const RemoveErrorCustomEventDataForm = ({ onClose }: { onClose: () => void }) =>
               <DispatchRemoveErrorButton onClick={handleSubmit} />
             </Card.Footer>
           </Card.Root>
+          </HStack>
         </Form>
       )}}
     </Formik>

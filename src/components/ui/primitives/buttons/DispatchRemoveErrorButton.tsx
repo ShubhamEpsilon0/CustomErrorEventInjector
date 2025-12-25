@@ -15,7 +15,7 @@ const DispatchRemoveErrorButton = ({
       colorPalette={"orange"}
       {...otherProps}
     >
-      Disptach Remove Error Event
+      Disptach Remove Error
     </Button>
   );
 };

@@ -1,4 +1,4 @@
-import { Card, VStack } from "@chakra-ui/react";
+import { Card, HStack, VStack } from "@chakra-ui/react";
 import { Formik, Form } from "formik";
 
 import FieldInput from "../primitives/FieldInput";
@@ -10,6 +10,8 @@ import type { formData } from "./@types";
 import { DispatchReportErrorEvent } from "../../../utils/contentScripts";
 import ClearFormButton from "../primitives/buttons/ClearFormButton";
 import DispatchReportErrorButton from "../primitives/buttons/DispatchReportErrorButton";
+import EventDisplay from "../EventDisplay/EventDisplay";
+import { SanitizeObject } from "../../../utils/sanitizeObject";
 
 const ReportErrorCustomEventDataForm = ({ onClose }: { onClose: () => void }) => {
   return (
@@ -28,11 +30,13 @@ const ReportErrorCustomEventDataForm = ({ onClose }: { onClose: () => void }) =>
         await DispatchReportErrorEvent(values);
       }}
     >
-      {({ handleSubmit, resetForm }) => {
+      {({ handleSubmit, resetForm, values }) => {
         return (
         
         <Form>
-          <Card.Root w="400px" maxW="600px" justifyContent={"center"}>
+          <HStack>
+            <EventDisplay EventDetails={SanitizeObject(values)} eventName="report-error"/>
+          <Card.Root w="350px" maxW="600px" justifyContent={"center"}>
             <Card.Header>
               <FormHeader onClose={onClose} />
             </Card.Header>
@@ -68,6 +72,7 @@ const ReportErrorCustomEventDataForm = ({ onClose }: { onClose: () => void }) =>
               <DispatchReportErrorButton onClick={handleSubmit} />
             </Card.Footer>
           </Card.Root>
+          </HStack>
         </Form>
       )}}
     </Formik>

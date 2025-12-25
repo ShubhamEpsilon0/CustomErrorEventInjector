@@ -15,7 +15,7 @@ const DispatchReportErrorButton = ({
       colorPalette={"blue"}
       {...otherProps}
     >
-      Disptach Report Error Event
+      Disptach Report Error
     </Button>
   );
 };
