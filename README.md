@@ -1,69 +1,184 @@
-# React + TypeScript + Vite
+# Custom Error Event Injector
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**A Chrome extension to inject custom error events for demonstration purposes**
+Developed during an Amazon internship, this utility allows users to create, preview, and inject custom error events into a webpage. It demonstrates live event dispatching while supporting a specific error reporting structure.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
 
-## Expanding the ESLint configuration
+- Inject custom events into any webpage:
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+  - `report-error` — Add a new error with code, source ID, field ID, context, and metadata.
+  - `remove-error` — Remove an error by source ID and field ID.
+  - `clear-all-errors` — Clear all injected errors.
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- Live **event preview**:
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+  - Shows the exact `window.dispatchEvent` snippet for the current form input.
+  - Updates in real-time as users fill the form.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- Dynamic forms:
+
+  - Supports arrays of key-value pairs for error context and metadata.
+
+- Form validation using **Yup**.
+- Built with **React**, **TypeScript**, **Chakra UI**, **Formik**, and **Vite**.
+
+---
+
+## Tech Stack
+
+| Technology                      | Purpose                   |
+| ------------------------------- | ------------------------- |
+| React                           | UI components             |
+| TypeScript                      | Type-safe development     |
+| Chakra UI                       | Component styling         |
+| Formik                          | Form state management     |
+| Yup                             | Validation schema         |
+| Vite                            | Build tool and dev server |
+| Chrome Extensions (Manifest v3) | Extension framework       |
+| react-syntax-highlighter        | Live code preview         |
+
+---
+
+## Project Structure
+
+```
+public/
+├─ manifest.json
+
+src/
+├─ components/
+│  ├─ ui/
+│  │  ├─ MainScreen.tsx
+│  │  ├─ EventDisplay/EventDisplay.tsx
+│  │  ├─ reportErrorEventDataForm/
+│  │  │  ├─ ReportErrorCustomEventDataForm.tsx
+│  │  │  ├─ ContextInputComponent.tsx
+│  │  │  └─ formDataSchema.ts
+│  │  ├─ removeErrorEventDataForm/
+│  │  │  ├─ RemoveErrorCustomEventDataForm.tsx
+│  │  │  └─ formDataSchema.ts
+│  │  └─ primitives/ (buttons, inputs, headers)
+├─ utils/
+│  └─ contentScripts.ts
+└─ index.tsx
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Screenshots
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+> Place your screenshots in a folder like `screenshots/` in the repo. Replace the filenames below as needed.
+
+### Main Screen
+
+![Main Screen](screenshots/main_screen.png)
+
+### Report Error Screen
+
+![Report Error Screen](screenshots/report_error_screen.png)
+
+### Remove Error Screen
+
+![Remove Error Screen](screenshots/remove_error_screen.png)
+
+---
+
+## Installation
+
+1. Clone the repository:
+
+```bash
+git clone <repo-url>
+cd <repo-folder>
 ```
+
+2. Install dependencies:
+
+```bash
+npm install
+```
+
+3. Build the extension:
+
+```bash
+npm run build
+```
+
+4. Load in Chrome:
+
+- Open `chrome://extensions/`
+- Enable **Developer mode** (top-right)
+- Click **Load unpacked** and select the `dist` folder
+
+---
+
+## Usage
+
+1. Click the extension icon in Chrome to open the popup.
+2. Select an action:
+
+   - **Report Error**: Fill in error code, source ID, field ID, optional error context, and metadata.
+   - **Remove Error**: Fill in source ID and optional field ID.
+   - **Clear Errors**: Clears all injected errors immediately.
+
+3. Preview the **live event code** in the Event Display panel.
+4. Click **Dispatch** to inject the event into the active webpage.
+
+> Tip: The live code snippet can also be copied to the console for manual testing.
+
+---
+
+## Event Structure
+
+### `report-error`
+
+```ts
+{
+  detail: {
+    errorCode: string;
+    sourceId: string;
+    fieldId?: string;
+    errorContext?: { [key: string]: string };
+    metaData?: { [key: string]: string };
+    timestamp: number;
+  }
+}
+```
+
+### `remove-error`
+
+```ts
+{
+  detail: {
+    sourceId: string;
+    fieldId?: string;
+    timestamp: number;
+  }
+}
+```
+
+### `clear-all-errors`
+
+```ts
+{
+  detail: {
+    timestamp: number;
+  }
+}
+```
+
+---
+
+## Development
+
+- Run the dev server:
+
+```bash
+npm run dev
+```
+
+- The popup UI is served by Vite for hot-reloading.
+- To see changes in Chrome, refresh the extension popup after code updates.
