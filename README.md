@@ -70,8 +70,6 @@ src/
 
 ## Screenshots
 
-> Place your screenshots in a folder like `screenshots/` in the repo. Replace the filenames below as needed.
-
 ### Main Screen
 
 ![Main Screen](screenshots/main_screen.png)
